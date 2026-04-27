@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<!-- saved from url=(0209)file:///C:/Users/24299/Desktop/%E6%B1%9F%E5%8D%97%E8%90%BD%E4%B9%9D%E5%B7%9D/%E6%B1%9F%E5%8D%97%E8%90%BD%E4%B9%9D%E5%B7%9D/%E6%B1%9F%E5%8D%97%E8%90%BD%E4%B9%9D%E5%B7%9D%E8%B0%83%E6%9F%A5%E9%97%AE%E5%8D%B7.html -->
+<html lang="zh-CN">
+
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>江南落九川 | 玩家问卷调查</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Noto Sans CJK SC', Roboto, 'Helvetica Neue', sans-serif;
+            padding: 2rem 1rem;
+            color: #1e2f3e;
+            min-height: 100vh;
+            background: #eef2f8;
+        }
+
+        .survey-container {
+            max-width: 980px;
+            margin: 0 auto;
+            background: #f5f9ff;
+            border-radius: 42px 32px 48px 32px;
+            box-shadow: 0 20px 35px -12px rgba(24, 52, 82, 0.3);
+            overflow: hidden;
+            border: 1px solid #c4d6ed;
+        }
+
+        .hero-row {
+            background: linear-gradient(135deg, #1a4972, #0f2f4f);
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            padding: 1rem 2rem;
+            flex-wrap: wrap;
+            border-bottom: 3px solid #7fa3c7;
+        }
+
+        .hero-image {
+            flex-shrink: 0;
+            width: 90px;
+            line-height: 0;
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: auto;
+            border-radius: 20px;
+            box-shadow: 0 8px 18px rgba(0, 0, 0, 0.2);
+            display: block;
+            object-fit: cover;
+            aspect-ratio: 1 / 1;
+            background: #eef2fc;
+        }
+
+        .hero-text {
+            flex: 1;
+            text-align: left;
+            color: #f0f6ff;
+        }
+
+        .hero-text h1 {
+            font-size: 2rem;
+            letter-spacing: 3px;
+            font-weight: 500;
+            text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.2);
+            font-family: 'Segoe UI', 'Noto Serif SC', serif;
+            margin-bottom: 0.2rem;
+        }
+
+        .hero-text .sub {
+            font-size: 0.85rem;
+            opacity: 0.9;
+            font-style: italic;
+            border-left: 2px solid #9cb8da;
+            padding-left: 10px;
+            margin-top: 4px;
+        }
+
+        .description {
+            background: #eaf2fc;
+            padding: 0.9rem 2rem;
+            font-size: 0.9rem;
+            color: #1f4662;
+            border-left: 6px solid #477aa9;
+            margin: 0.8rem 1.8rem 0.2rem 1.8rem;
+            border-radius: 24px 12px 24px 12px;
+        }
+
+        .form-panel {
+            padding: 1.6rem 2rem 2.2rem;
+        }
+
+        .question {
+            margin-bottom: 2rem;
+            border-bottom: 1px solid #d9e5f5;
+            padding-bottom: 1.2rem;
+        }
+
+        .q-title {
+            font-weight: 600;
+            font-size: 1.08rem;
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: baseline;
+            gap: 8px;
+            flex-wrap: wrap;
+            color: #1a4b74;
+        }
+
+        .q-title .required-star {
+            color: #c0663c;
+        }
+
+        .q-note {
+            font-size: 0.73rem;
+            font-weight: normal;
+            color: #5f7f9e;
+            margin-left: 6px;
+        }
+
+        .options-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem 1.6rem;
+            align-items: center;
+            margin-top: 0.3rem;
+        }
+
+        .radio-label,
+        .checkbox-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            background: #f9fdfe;
+            padding: 6px 14px;
+            border-radius: 60px;
+            border: 1px solid #c9ddf5;
+            transition: all 0.2s;
+        }
+
+        .radio-label:hover,
+        .checkbox-label:hover {
+            background: #e5f0ff;
+            border-color: #7da2cc;
+        }
+
+        input[type="radio"],
+        input[type="checkbox"] {
+            accent-color: #2a6b9e;
+            width: 16px;
+            height: 16px;
+        }
+
+        input[type="text"],
+        textarea {
+            background: #ffffff;
+            border: 1px solid #bdd4f0;
+            border-radius: 28px;
+            padding: 10px 18px;
+            font-size: 0.9rem;
+            width: 100%;
+            max-width: 380px;
+            font-family: inherit;
+        }
+
+        input[type="text"]:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #3d80b5;
+            box-shadow: 0 0 0 3px rgba(55, 114, 160, 0.2);
+        }
+
+        textarea {
+            border-radius: 24px;
+            max-width: 100%;
+            resize: vertical;
+        }
+
+        .btn-submit {
+            background: #2c628b;
+            border: none;
+            padding: 12px 32px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: white;
+            border-radius: 48px;
+            cursor: pointer;
+            width: 100%;
+            transition: 0.2s;
+            margin-top: 28px;
+            box-shadow: 0 6px 0 #1a3e5a;
+        }
+
+        .btn-submit:hover {
+            background: #1e5279;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 0 #0f2e44;
+        }
+
+        .btn-submit:active {
+            transform: translateY(3px);
+        }
+
+        .toast-msg {
+            background: #1f5680;
+            color: #e7f0fa;
+            padding: 10px 20px;
+            border-radius: 60px;
+            text-align: center;
+            margin-top: 18px;
+            opacity: 0;
+            transition: 0.2s;
+        }
+
+        .toast-msg.show {
+            opacity: 1;
+        }
+
+        footer {
+            text-align: center;
+            font-size: 0.7rem;
+            padding: 1rem 0 1.2rem;
+            color: #6d8fae;
+            border-top: 1px solid #d3e3f7;
+            margin-top: 0.8rem;
+        }
+
+        .inline-tip {
+            font-size: 0.7rem;
+            background: #eef3fa;
+            padding: 2px 8px;
+            border-radius: 20px;
+            color: #2c628b;
+        }
+
+        @media (max-width: 550px) {
+            .form-panel {
+                padding: 1.2rem;
+            }
+
+            .description {
+                margin: 0.6rem 1rem;
+            }
+
+            .hero-row {
+                padding: 1rem;
+                gap: 1rem;
+            }
+
+            .hero-image {
+                width: 65px;
+            }
+
+            .hero-text h1 {
+                font-size: 1.5rem;
+                letter-spacing: 2px;
+            }
+
+            .hero-text .sub {
+                font-size: 0.7rem;
+            }
+
+            .options-group {
+                gap: 0.6rem 1rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="survey-container">
+        <div class="hero-row">
+            <div class="hero-image">
+                <img src="./lz_files/江南落九川.png" alt="江南落九川 · 江湖画卷">
+            </div>
+            <div class="hero-text">
+                <h1>「江南落九川」调查问卷</h1>
+            </div>
+        </div>
+
+        <div class="description">
+            亲爱的玩家：感谢您与《江南落九川》结缘。问卷旨在了解各位玩家的真实喜好与游戏体验。
+        </div>
+
+        <div class="form-panel">
+            <form id="surveyForm">
+                <!-- 原有基础信息（必填） -->
+                <div class="question">
+                    <div class="q-title"><span class="required-star">*</span> 1. 您的游戏昵称</div>
+                    <div class="options-group" style="flex-wrap: nowrap;">
+                        <input type="text" name="gameNickname" required="" maxlength="30" value="双木林">
+                    </div>
+                </div>
+
+                <div class="question">
+                    <div class="q-title"><span class="required-star">*</span> 2. 您的性别</div>
+                    <div class="options-group">
+                        <label class="radio-label"><input type="radio" name="gender" value="男" checked=""> 男</label>
+                        <label class="radio-label"><input type="radio" name="gender" value="女"> 女</label>
+                        <label class="radio-label"><input type="radio" name="gender" value="不愿透露"> 不愿透露</label>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <div class="q-title"><span class="required-star">*</span> 3. 您的年龄段</div>
+                    <div class="options-group">
+                        <label class="radio-label"><input type="radio" name="age" value="18岁以下"> 18岁以下</label>
+                        <label class="radio-label"><input type="radio" name="age" value="18-25" checked="">
+                            18-25岁</label>
+                        <label class="radio-label"><input type="radio" name="age" value="26-30"> 26-30岁</label>
+                        <label class="radio-label"><input type="radio" name="age" value="30岁以上"> 30岁以上</label>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <div class="q-title"><span class="required-star">*</span> 4. 您的游戏状态</div>
+                    <div class="options-group">
+                        <label class="radio-label"><input type="radio" name="playStatus" value="近7天登录"
+                                checked="">近7天登录</label>
+                        <label class="radio-label"><input type="radio" name="playStatus" value="偶尔上线">偶尔上线</label>
+                        <label class="radio-label"><input type="radio" name="playStatus" value="1个月未登录">1个月未登录</label>
+                        <label class="radio-label"><input type="radio" name="playStatus" value="已退坑但关注">已退坑但仍关注</label>
+                    </div>
+                </div>
+
+                <!-- ========== 新增 图片问题 1 ========== -->
+                <div class="question">
+                    <div class="q-title">5. 您主要游玩的门派是？ <span class="q-note">【单选】</span></div>
+                    <div class="options-group">
+                        <label class="radio-label"><input type="radio" name="sect" value="华山"> 华山（剑客）</label>
+                        <label class="radio-label"><input type="radio" name="sect" value="唐门" checked> 唐门（刺客）</label>
+                        <label class="radio-label"><input type="radio" name="sect" value="闻虫"> 闻虫（蛊师）</label>
+                        <label class="radio-label"><input type="radio" name="sect" value="百符"> 百符（阵师）</label>
+                        <label class="radio-label"><input type="radio" name="sect" value="江灵"> 江灵（医者）</label>
+                        <label class="radio-label"><input type="radio" name="sect" value="少林"> 少林（武僧）</label>
+                        <label class="radio-label"><input type="radio" name="sect" value="古迷"> 古迷（弓箭手）</label>
+                        <label class="radio-label"><input type="radio" name="sect" value="青泽"> 青泽（御兽）</label>
+                        <label class="radio-label"><input type="radio" name="sect" value="浪崖"> 浪崖（丹师）</label>
+                    </div>
+                </div>
+
+                <!-- ========== 新增 图片问题 2：玩家类型（最多3项） ========== -->
+                <div class="question">
+                    <div class="q-title">6. 您属于以下哪种玩家类型？ <span class="q-note">【最多选3项】</span></div>
+                    <div class="options-group" id="playerTypeGroup">
+                        <label class="checkbox-label"><input type="checkbox" name="playerType" value="PVE党（打本、追求修为）"
+                                checked>
+                            PVE党（打本）</label>
+                        <label class="checkbox-label"><input type="checkbox" name="playerType" value="PVP党（论剑、战场）">
+                            PVP党（武林大会）</label>
+                        <label class="checkbox-label"><input type="checkbox" name="playerType" value="剧情/探索党（看剧情、奇遇）">
+                            剧情/探索党（剧情、大世界）</label>
+                        <label class="checkbox-label"><input type="checkbox" name="playerType" value="外观/收集党（时装、坐骑）">
+                            外观收集党（时装）</label>
+                        <label class="checkbox-label"><input type="checkbox" name="playerType" value="休闲/模拟党（宅邸、拍照、行当）">
+                            休闲党（家园）</label>
+                        <label class="checkbox-label"><input type="checkbox" name="playerType" value="社交达人（帮派、结义、情缘）"
+                                checked>
+                            社交党（帮派、情缘）</label>
+                        <label class="checkbox-label"><input type="checkbox" name="playerType" value="佛系签到党">
+                            互动党（跟NPC互动）</label>
+                    </div>
+                    <div class="inline-tip" style="margin-top: 6px;">✧ 最多勾选3项，超出将自动取消最近选项</div>
+                </div>
+
+                <!-- ========== 新增 图片问题 3：社交状态（单选） ========== -->
+                <div class="question">
+                    <div class="q-title">7. 您的社交状态更接近？ <span class="q-note">【单选】</span></div>
+                    <div class="options-group">
+                        <label class="radio-label"><input type="radio" name="socialStatus" value="  单机玩家">
+                            单机玩家</label>
+                        <label class="radio-label"><input type="radio" name="socialStatus" value="有固定朋友" checked="">
+                            有固定朋友</label>
+                        <label class="radio-label"><input type="radio" name="socialStatus" value="会在游戏里不断结交新的朋友">
+                            会在游戏里不断结交新的朋友</label>
+
+                    </div>
+                </div>
+
+                <!-- ========== 新增 图片问题 4：目前拥有关系（多选，互斥处理） ========== -->
+                <div class="question">
+                    <div class="q-title">8. 您目前是否拥有以下关系？ <span class="q-note">【可多选】</span></div>
+                    <div class="options-group" id="relationshipGroup">
+                        <label class="checkbox-label"><input type="checkbox" name="relationship" value="结义金兰"
+                                checked="">
+                            伴侣</label>
+                        <label class="checkbox-label"><input type="checkbox" name="relationship" value="师徒（师父/徒弟）">
+                            师徒</label>
+                        <label class="checkbox-label"><input type="checkbox" name="relationship" value="活跃帮派成员">
+                            挚友</label>
+                        <label class="checkbox-label" id="noneRelationLabel"><input type="checkbox" name="relationship"
+                                value="均无"> 无</label>
+                    </div>
+                </div>
+
+                <!-- ========== 新增 图片问题 5：当前最需要优化的方面 ========== -->
+                <div class="question">
+                    <div class="q-title">9. 您认为当前最需要优化的方面是？ <span class="q-note">【多选】</span></div>
+                    <div class="options-group">
+                        <label class="checkbox-label"><input type="checkbox" name="optimization" value="数值平衡（职业/修为差距）">
+                            数值平衡（职业/技能）</label>
+                        <label class="checkbox-label"><input type="checkbox" name="optimization" value="玩法肝度（日常太耗时）">
+                            玩法（日常太耗时）</label>
+                        <label class="checkbox-label"><input type="checkbox" name="optimization" value="氪金压力（平民体验）">
+                            氪金（平民体验）</label>
+                        <label class="checkbox-label"><input type="checkbox" name="optimization" value="社交功能（组队/帮派）">
+                            社交（组队）</label>
+                        <label class="checkbox-label"><input type="checkbox" name="optimization" value="服务器优化（卡顿/排队）">
+                            服务器（卡顿）</label>
+                        <label class="checkbox-label"><input type="checkbox" name="optimization" value="剧情更新速度">
+                            NPC交互</label>
+                        <label class="checkbox-label"><input type="checkbox" name="optimization" value="外观获取途径/价格">
+                            剧情</label>
+                        <label class="checkbox-label"><input type="checkbox" name="optimization" value="外观获取途径/价格"
+                                checked>
+                            无</label>
+                    </div>
+                </div>
+
+                <!-- ========== 新增 图片问题 6：希望未来版本增加的内容 ========== -->
+                <div class="question">
+                    <div class="q-title">10. 您希望未来版本增加哪类内容？ <span class="q-note">【多选】</span></div>
+                    <div class="options-group">
+                        <label class="checkbox-label"><input type="checkbox" name="futureContent" value="新门派/职业">
+                            新职业</label>
+                        <label class="checkbox-label"><input type="checkbox" name="futureContent" value="大型团队副本"
+                                checked>
+                            新副本</label>
+                        <label class="checkbox-label"><input type="checkbox" name="futureContent" value="跨服PVP赛事">
+                            PVP大赛</label>
+                        <label class="checkbox-label"><input type="checkbox" name="futureContent" value="自由探索地图/奇遇">
+                            新地图</label>
+                        <label class="checkbox-label"><input type="checkbox" name="futureContent" value="家园/装扮互动玩法">
+                            家园装扮</label>
+                        <label class="checkbox-label"><input type="checkbox" name="futureContent" value="情缘/结义专属剧情"
+                                checked="">
+                            伴侣/师徒/挚友专属任务</label>
+                        <label class="checkbox-label"><input type="checkbox" name="futureContent" value="情缘/结义专属剧情">
+                            NPC互动</label>
+                    </div>
+                </div>
+
+                <!-- 原有江湖历练内容（保留） -->
+                <div class="question">
+                    <div class="q-title">11. 您最喜爱的游戏内容？<span class="q-note">(可多选)</span></div>
+                    <div class="options-group">
+                        <label class="checkbox-label"><input type="checkbox" name="gameplay" value="主线剧情探索">
+                            主线剧情</label>
+                        <label class="checkbox-label"><input type="checkbox" name="gameplay" value="角色养成/羁绊系统">
+                            角色养成</label>
+                        <label class="checkbox-label"><input type="checkbox" name="gameplay" value="自由探索/地图彩蛋">
+                            角色外观</label>
+                        <label class="checkbox-label"><input type="checkbox" name="gameplay" value="家园/经营系统">
+                            家园系统</label>
+                        <label class="checkbox-label"><input type="checkbox" name="gameplay" value="战斗/策略对决" checked>
+                            战斗对决</label>
+                        <label class="checkbox-label"><input type="checkbox" name="gameplay" value="支线/奇遇任务" checked>
+                            大地图探索</label>
+                        <label class="checkbox-label"><input type="checkbox" name="gameplay" value="外观/轻功/社交"
+                                checked="">
+                            社交</label>
+
+                    </div>
+                </div>
+
+                <div class="question">
+                    <div class="q-title">12. 您对《江南落九川》的满意度如何？</div>
+                    <div class="options-group">
+                        <label class="radio-label"><input type="radio" name="satisfaction" value="非常满意(惊艳)"
+                                checked="">非常满意</label>
+                        <label class="radio-label"><input type="radio" name="satisfaction" value="比较满意">比较满意</label>
+                        <label class="radio-label"><input type="radio" name="satisfaction" value="一般">一般</label>
+                        <label class="radio-label"><input type="radio" name="satisfaction" value="不太满意">不太满意</label>
+                        <label class="radio-label"><input type="radio" name="satisfaction" value="有待提升">有待提升</label>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <div class="q-title">13. 在游戏中的消费习惯？</div>
+                    <div class="options-group">
+                        <label class="radio-label"><input type="radio" name="spending" value="零氪(纯白嫖)"> 零氪</label>
+                        <label class="radio-label"><input type="radio" name="spending" value="月卡/微氪(低于100/月)" checked>
+                            月卡/微氪
+                            (≤100/月)</label>
+                        <label class="radio-label"><input type="radio" name="spending" value="中氪(100-500/月)"> 中氪
+                            (100-500/月)</label>
+                        <label class="radio-label"><input type="radio" name="spending" value="高氪(500-2000/月)"> 高氪
+                            (500-2000/月)</label>
+                        <label class="radio-label"><input type="radio" name="spending" value="重氪(2000+/月)"> 重氪</label>
+                    </div>
+                </div>
+
+
+
+
+                <div class="question">
+                    <div class="q-title">14. 您对《江南落九川》还有别的建议吗？
+                    </div>
+                    <textarea rows="3" name="suggestion">很有意思的游戏！如果不用突然加班就更好了^.^</textarea>
+                </div>
+
+                <div class="toast-msg" id="toastMsg"
+                    style="background-color: rgb(177, 98, 75); color: rgb(255, 245, 234);">玩家类型最多选择3项，已自动取消超出的选项</div>
+                <button type="button" class="btn-submit" id="submitBtn">提交</button>
+            </form>
+        </div>
+        <footer>© 江南落九川 · 甜酒/文 | 该数据仅供娱乐 </footer>
+    </div>
+
+    <script>
+        (function () {
+            const submitBtn = document.getElementById('submitBtn');
+            const toast = document.getElementById('toastMsg');
+            const form = document.getElementById('surveyForm');
+
+            function showMessage(msg, isError = true) {
+                toast.textContent = msg;
+                toast.classList.add('show');
+                toast.style.backgroundColor = isError ? '#b1624b' : '#1e6b5e';
+                toast.style.color = '#fff5ea';
+                setTimeout(() => toast.classList.remove('show'), 3200);
+            }
+
+            // 玩家类型最多选3项逻辑
+            const playerTypeCheckboxes = document.querySelectorAll('input[name="playerType"]');
+            function limitPlayerTypeSelection() {
+                const checked = Array.from(playerTypeCheckboxes).filter(cb => cb.checked);
+                if (checked.length > 3) {
+                    // 取消最近选中的（遍历顺序中最后一个被选中的）
+                    for (let i = playerTypeCheckboxes.length - 1; i >= 0; i--) {
+                        if (playerTypeCheckboxes[i].checked) {
+                            playerTypeCheckboxes[i].checked = false;
+                            showMessage('玩家类型最多选择3项，已自动取消超出的选项', true);
+                            break;
+                        }
+                    }
+                }
+            }
+            playerTypeCheckboxes.forEach(cb => cb.addEventListener('change', limitPlayerTypeSelection));
+
+            // 关系互斥：均无 与 其他选项不能共存
+            const relationCheckboxes = document.querySelectorAll('input[name="relationship"]');
+            function handleRelationshipConflict() {
+                const checkedValues = Array.from(relationCheckboxes).filter(cb => cb.checked).map(cb => cb.value);
+                const hasNone = checkedValues.includes('均无');
+                const hasOthers = checkedValues.some(v => v !== '均无');
+
+                if (hasNone && hasOthers) {
+                    // 如果均无被选中同时有其他，则自动取消均无，保持其他选择
+                    const noneCheckbox = Array.from(relationCheckboxes).find(cb => cb.value === '均无');
+                    if (noneCheckbox && noneCheckbox.checked) {
+                        noneCheckbox.checked = false;
+                        showMessage('“均无”与其他关系不可共存，已自动取消“均无”', true);
+                    }
+                }
+            }
+            relationCheckboxes.forEach(cb => cb.addEventListener('change', handleRelationshipConflict));
+
+            // 基础必填校验
+            function validateRequired() {
+                const nickname = document.querySelector('input[name="gameNickname"]')?.value.trim();
+                if (!nickname) { showMessage('请留下您的游戏昵称再寄出问卷~'); return false; }
+                if (!document.querySelector('input[name="gender"]:checked')) { showMessage('请选择您的性别'); return false; }
+                if (!document.querySelector('input[name="age"]:checked')) { showMessage('请选择年龄段'); return false; }
+                if (!document.querySelector('input[name="playStatus"]:checked')) { showMessage('请选择当前游戏状态'); return false; }
+                return true;
+            }
+
+            // 收集全部数据（包括新增所有字段）
+            function collectFormData() {
+                const data = {
+                    gameNickname: document.querySelector('input[name="gameNickname"]')?.value.trim() || '',
+                    // 单选基础
+                    gender: document.querySelector('input[name="gender"]:checked')?.value || null,
+                    age: document.querySelector('input[name="age"]:checked')?.value || null,
+                    playStatus: document.querySelector('input[name="playStatus"]:checked')?.value || null,
+                    satisfaction: document.querySelector('input[name="satisfaction"]:checked')?.value || null,
+                    spending: document.querySelector('input[name="spending"]:checked')?.value || null,
+                    // 新增单选
+                    sect: document.querySelector('input[name="sect"]:checked')?.value || null,
+                    socialStatus: document.querySelector('input[name="socialStatus"]:checked')?.value || null,
+                };
+
+                // 多选字段
+                data.playerType = Array.from(document.querySelectorAll('input[name="playerType"]:checked')).map(cb => cb.value);
+                data.relationship = Array.from(document.querySelectorAll('input[name="relationship"]:checked')).map(cb => cb.value);
+                data.optimization = Array.from(document.querySelectorAll('input[name="optimization"]:checked')).map(cb => cb.value);
+                data.futureContent = Array.from(document.querySelectorAll('input[name="futureContent"]:checked')).map(cb => cb.value);
+                // 原有保留多选
+                data.gameplay = Array.from(document.querySelectorAll('input[name="gameplay"]:checked')).map(cb => cb.value);
+                data.wishlist = Array.from(document.querySelectorAll('input[name="wishlist"]:checked')).map(cb => cb.value);
+                data.impression = Array.from(document.querySelectorAll('input[name="impression"]:checked')).map(cb => cb.value);
+                data.suggestion = document.querySelector('textarea[name="suggestion"]')?.value || '';
+
+                return data;
+            }
+
+            // 提交额外约束（玩家类型最多3项已经在交互限制，保险再校验）
+            function validateExtra() {
+                const playerChecked = Array.from(document.querySelectorAll('input[name="playerType"]:checked'));
+                if (playerChecked.length > 3) {
+                    showMessage('玩家类型最多可选3项，请重新选择', true);
+                    return false;
+                }
+                // 关系互斥最终检查（如果均无和其他的同时存在，阻断提交）
+                const relChecked = Array.from(document.querySelectorAll('input[name="relationship"]:checked')).map(cb => cb.value);
+                if (relChecked.includes('均无') && relChecked.some(v => v !== '均无')) {
+                    showMessage('“均无”与其他关系不能同时勾选，请调整后再提交', true);
+                    return false;
+                }
+                return true;
+            }
+
+            submitBtn.addEventListener('click', () => {
+                if (!validateRequired()) return;
+                if (!validateExtra()) return;
+
+                const finalData = collectFormData();
+                console.log('《江南落九川》完整问卷结果:', JSON.stringify(finalData, null, 2));
+                showMessage('提交成功，问卷已送达「江南落九川」！感谢玩家对游戏提出的建议', false);
+
+                const originalText = submitBtn.innerText;
+                submitBtn.innerText = '已提交';
+                setTimeout(() => { submitBtn.innerText = originalText; }, 2000);
+
+                // 可选：显示数据预览（调试友好）
+                // alert("问卷已提交，感谢参与！可在控制台查看详细数据");
+            });
+
+            form.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter' && e.target.tagName !== 'TEXTAREA' && e.target.type !== 'text') e.preventDefault();
+            });
+        })();
+    </script>
+
+
+</body>
+
+</html>
